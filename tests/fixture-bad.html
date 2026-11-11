@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bad example</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; background: #fff; }
+      .low { color: #aaaaaa; font-size: 14px; }
+      .wide { width: 600px; height: 20px; background: #eee; }
+      .tiny { width: 16px; height: 16px; padding: 0; margin: 0; border: 1px solid #333; }
+      .gap4 { margin-left: 4px; }
+      .noRing:focus { outline: none; box-shadow: none; }
+      .allTransition { transition: all 300ms ease; }
+      .spin { width: 20px; height: 20px; background: #333; animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <h2>Heading</h2>
+    <h4>Heading that skips a level</h4>
+    <p class="low">Low-contrast text</p>
+    <div class="wide">overflowing block</div>
+    <button class="tiny" type="button">a</button><button class="tiny" type="button">b</button>
+    <button type="button"><svg width="16" height="16"><rect width="16" height="16" /></svg></button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40" />
+    <input type="text" placeholder="Unlabeled field" />
+    <button class="noRing" type="button">No focus ring</button>
+    <!-- undersized and 4px apart: only the circle-vs-circle part of the spacing exception catches this -->
+    <p><button id="spaced-a" class="tiny" type="button" aria-label="Previous"></button><button id="spaced-b" class="tiny gap4" type="button" aria-label="Next"></button></p>
+    <div class="allTransition">transition all</div>
+    <div class="spin"></div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: skills/ui-craft/package-lock.json
+      - name: Tag matches plugin version
+        run: test "v$(node -p "require('./.claude-plugin/plugin.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run setup
+      - run: npm test
+      - run: npm run package
+      - name: Publish release with the claude.ai zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/ui-craft.zip --title "$GITHUB_REF_NAME" --generate-notes

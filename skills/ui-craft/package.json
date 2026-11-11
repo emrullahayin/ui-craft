@@ -1,0 +1,15 @@
+{
+  "name": "ui-craft",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Measurement script dependencies for the ui-craft skill",
+  "type": "module",
+  "scripts": {
+    "gates": "node scripts/ui-gates.mjs"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.2",
+    "playwright-core": "^1.53.0"
+  }
+}

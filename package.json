@@ -1,0 +1,13 @@
+{
+  "name": "ui-craft-repo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Repository tooling for the ui-craft skill: tests and packaging",
+  "type": "module",
+  "scripts": {
+    "setup": "npm ci --prefix skills/ui-craft",
+    "test": "node tests/run-fixtures.mjs",
+    "package": "rm -rf dist && mkdir -p dist && cd skills && zip -rqX ../dist/ui-craft.zip ui-craft -x 'ui-craft/node_modules/*' '*.DS_Store'"
+  }
+}
