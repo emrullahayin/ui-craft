@@ -52,3 +52,4 @@ Shared rules:
 ## Performance
 - Heavy client pieces (cropper, editor, chart) use `next/dynamic`; in the App Router, `ssr: false` can only be used inside a client component.
 - Start the import early on user intent (hover, focus, drag start).
+- This skill covers UI quality. For React/Next.js runtime performance (request waterfalls, re-renders, server caching, bundle size), follow the `vercel-react-best-practices` skill when it is installed.
