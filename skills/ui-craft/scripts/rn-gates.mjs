@@ -262,14 +262,32 @@ export const measure = (nodes, { density, img = null, minTarget = 48, contrast =
   // Top-level controls: clickable and not part of a bigger clickable (a Switch inside a labeled row).
   const controls = nodes.filter(n => n.clickable && visible(n) && !insideClickable(n));
 
+  // A control cut by the edge of a scroll container is only partly on screen; its
+  // visible box says nothing about its real size, so it isn't judged.
+  const near = (p, q) => Math.abs(p - q) <= 2;
+  const scrolledOut = n =>
+    ancestors(nodes, n).some(a => {
+      if (!a.scrollable && !/ScrollView|RecyclerView|ListView/.test(a.cls)) return false;
+      return /HorizontalScrollView|ViewPager/.test(a.cls)
+        ? near(n.bounds.x1, a.bounds.x1) || near(n.bounds.x2, a.bounds.x2)
+        : near(n.bounds.y1, a.bounds.y1) || near(n.bounds.y2, a.bounds.y2);
+    });
+
   // A5 — target size
+  let partial = 0;
   for (const n of controls) {
+    if (scrolledOut(n)) {
+      partial += 1;
+      continue;
+    }
     const w = dp(width(n));
     const h = dp(height(n));
     const min = Math.min(w, h);
     if (min < 24) findings.push({ id: 'A5', severity: 'Required', where: describe(nodes, n), issue: 'Touch target smaller than 24 dp', measure: `${w}×${h} dp` });
     else if (min < minTarget) findings.push({ id: 'A5', severity: 'Recommended', where: describe(nodes, n), issue: `Touch target smaller than ${minTarget} dp (Android 48 dp, iOS 44 pt); hitSlop isn't visible to this script`, measure: `${w}×${h} dp` });
   }
+
+  if (partial) unmeasured.push(`A5: ${partial} control(s) partly scrolled out of view; scroll them into view to measure`);
 
   // A7 — accessible name
   for (const n of controls) {
@@ -379,7 +397,9 @@ export const buildReport = ({ source, pkg, density, configs, findings, unmeasure
   lines.push('## Summary', '', '| Gate | Result | Findings |', '|---|---|---|');
   GATES.forEach(([id, name]) => {
     const count = findings.filter(f => f.id === id).length;
-    const skipped = unmeasured.some(u => u.startsWith(`${id}:`) && !u.includes('isn\'t a solid'));
+    // Notes about a few elements (a non-solid background, a control scrolled half out) don't
+    // make the whole gate unmeasured; a note about the gate itself (no screenshot) does.
+    const skipped = unmeasured.some(u => u.startsWith(`${id}:`) && !/isn't a solid|partly scrolled/.test(u));
     lines.push(`| ${id} ${name} | ${skipped ? 'unmeasured' : count ? 'fail' : 'pass'} | ${count} |`);
   });
   lines.push('');

@@ -70,7 +70,7 @@ const shot = texts => (x, y) => {
   return [255, 255, 255];
 };
 const node = (cls, box, attrs = {}, children = '') =>
-  `<node class="${cls}" text="${attrs.text ?? ''}" content-desc="${attrs.desc ?? ''}" resource-id="" package="com.example" clickable="${attrs.clickable ?? false}" enabled="${attrs.enabled ?? true}" scrollable="false" long-clickable="false" checkable="false" bounds="[${box[0]},${box[1]}][${box[2]},${box[3]}]"${children ? `>${children}</node>` : ' />'}`;
+  `<node class="${cls}" text="${attrs.text ?? ''}" content-desc="${attrs.desc ?? ''}" resource-id="" package="com.example" clickable="${attrs.clickable ?? false}" enabled="${attrs.enabled ?? true}" scrollable="${attrs.scrollable ?? false}" long-clickable="false" checkable="false" bounds="[${box[0]},${box[1]}][${box[2]},${box[3]}]"${children ? `>${children}</node>` : ' />'}`;
 const dump = inner => `<?xml version='1.0' encoding='UTF-8' standalone='yes' ?><hierarchy rotation="0">${node('android.widget.FrameLayout', [0, 0, W, H], {}, inner)}</hierarchy>`;
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rn-gates-'));
@@ -118,6 +118,8 @@ write(
       // identical boxes: intentional layering (an LCD digit over its unlit "8")
       node('android.widget.TextView', [24, 600, 64, 640], { text: '8' }) +
       node('android.widget.TextView', [24, 600, 64, 640], { text: '3' }) +
+      // a row cut by the bottom edge of a scroller is only partly visible: not judged
+      node('android.widget.ScrollView', [0, 740, W, 790], { scrollable: true }, node('android.view.ViewGroup', [24, 770, 376, 790], { clickable: true, desc: 'Row' })) +
       // disabled control: low contrast is allowed
       node('android.widget.Button', [24, 680, 200, 728], { clickable: true, enabled: false, text: 'Disabled' }),
   ),
@@ -142,6 +144,7 @@ check(!/Switch @320,510/.test(bad.stdout), 'bad screen: a Switch inside a row is
 const good = run('good');
 check(good.status === 0, `good screen exits with 0 (got ${good.status})`);
 check(!/\| fail \|/.test(good.stdout), 'good screen: no failing gates');
+check(/1 control\(s\) partly scrolled out/.test(good.stdout), 'good screen: a row cut by its scroller is listed as unmeasured, not failed');
 
 const offline = spawnSync(process.execPath, [script, '--dump', path.join(tmp, 'good.xml')], { encoding: 'utf8' });
 check(offline.status === 2 && /--density is required/.test(offline.stdout), 'offline without --density exits with 2');
