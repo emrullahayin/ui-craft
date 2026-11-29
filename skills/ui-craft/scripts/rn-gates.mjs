@@ -417,7 +417,7 @@ export const buildReport = ({ source, pkg, density, configs, findings, unmeasure
     'RTL and screen reader order: switch the app language and run TalkBack/VoiceOver',
   ];
   lines.push('## Not measured', '', ...notes.map(u => `- ${u}`), '');
-  lines.push('_Bounds come from the accessibility tree; touch areas widened with hitSlop, text truncated with an ellipsis and the actual font size are not visible to this script._');
+  lines.push('_Bounds come from the accessibility tree; touch areas widened with hitSlop, a text input's full field (it can report a shorter box), text truncated with an ellipsis and the actual font size are not visible to this script._');
   return lines.join('\n');
 };
 

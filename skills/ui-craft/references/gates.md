@@ -68,7 +68,7 @@ Native screens have no DOM, so `ui-gates.mjs` doesn't apply; `scripts/rn-gates.m
 | ID | Gate | Threshold | How |
 |---|---|---|---|
 | A1 | Text contrast | as above | M (estimated from pixels; over images/gradients it's "unmeasured"; a 3–4.5:1 result on tall text is Recommended because the font size isn't in the tree) |
-| A5 | Target size | < 24 dp Required; < 48 dp Recommended (Android 48 dp, iOS 44 pt) | M (`hitSlop` isn't visible; verify those by hand) |
+| A5 | Target size | < 24 dp Required; < 48 dp Recommended (Android 48 dp, iOS 44 pt) | M (`hitSlop` isn't visible, and a text input can report a box shorter than its field; tap-test those by hand) |
 | A7 | Name | every control has a label or text | M |
 | B1 | Text cut off | text touching the screen edge outside a horizontal scroller | M |
 | B3 | Overlapping text | two text boxes overlapping ≥ 20% (identical boxes are treated as intentional layers) | M |
