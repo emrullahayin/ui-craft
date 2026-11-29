@@ -4,22 +4,22 @@
     "name": "Emrullah Ayın"
   },
   "metadata": {
-    "description": "The ui-craft skill for crafted, accessible React/Next.js interfaces.",
-    "version": "1.0.0"
+    "description": "The ui-craft skill for crafted, accessible React, Next.js and React Native interfaces.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ui-craft",
       "source": "./",
-      "description": "Stops React/Next.js interfaces from looking AI-generated: a state matrix, concrete design rules, measurable accessibility gates with a headless-Chrome measurement script, and evidence-backed audit reports.",
-      "version": "1.0.0",
+      "description": "Stops React, Next.js and React Native interfaces from looking AI-generated: a state matrix, concrete design rules, measurable accessibility gates (a headless-Chrome script for the web, an adb script for Android), and evidence-backed audit reports.",
+      "version": "1.1.0",
       "author": {
         "name": "Emrullah Ayın"
       },
       "homepage": "https://github.com/emrullahayin/ui-craft",
       "repository": "https://github.com/emrullahayin/ui-craft",
       "license": "MIT",
-      "keywords": ["ui", "ux", "design", "accessibility", "wcag", "react", "nextjs", "mui", "tailwind", "shadcn"],
+      "keywords": ["ui", "ux", "design", "accessibility", "wcag", "react", "nextjs", "mui", "tailwind", "shadcn", "react-native", "expo", "android"],
       "category": "development"
     }
   ]

@@ -61,3 +61,25 @@ Notes:
 - Exit code: `0` no Required findings, `1` at least one Required finding, `2` couldn't measure (page failed to open, etc.).
 - Uses the system Chrome (`--channel chrome`) and runs headless. Without Chrome: `npx playwright-core install chromium`, then pass `--channel chromium` (or `--channel msedge` for Edge).
 - The script only reads; it never clicks or types on the page (except the Tab key).
+
+## React Native (Android)
+Native screens have no DOM, so `ui-gates.mjs` doesn't apply; `scripts/rn-gates.mjs` reads the Android accessibility tree (`uiautomator dump`) and a screenshot over `adb`, and measures the screen that is open right now. It never taps or types, has no dependencies (Node 20+ and `adb`), and works for any Android app (React Native, Expo, Flutter, native).
+
+| ID | Gate | Threshold | How |
+|---|---|---|---|
+| A1 | Text contrast | as above | M (estimated from pixels; over images/gradients it's "unmeasured"; a 3–4.5:1 result on tall text is Recommended because the font size isn't in the tree) |
+| A5 | Target size | < 24 dp Required; < 48 dp Recommended (Android 48 dp, iOS 44 pt) | M (`hitSlop` isn't visible; verify those by hand) |
+| A7 | Name | every control has a label or text | M |
+| B1 | Text cut off | text touching the screen edge outside a horizontal scroller | M |
+| B3 | Overlapping text | two text boxes overlapping ≥ 20% (identical boxes are treated as intentional layers) | M |
+| A3, A6, B2, B4, C1–C3 | focus, keyboard, loading shift, motion | | E (screenshots, a hardware keyboard, Reduce Motion on) |
+
+```bash
+cd <skill directory>
+node scripts/rn-gates.mjs --out report.md                         # the screen open on the device now
+node scripts/rn-gates.mjs --font-scales 1,1.3,2 --shots shots/    # also at larger system font sizes
+node scripts/rn-gates.mjs --dump ui.xml --png ui.png --density 420 # offline: saved files, no device
+```
+- `--serial <id>` when several devices are connected; `--min-target 44` to judge against the iOS size.
+- `--font-scales` changes the system setting and restores it afterwards; the app may re-create its screen, so check the saved screenshots show the screen you meant to measure.
+- Exit codes are the same as `ui-gates.mjs`. Run it per screen and per state (empty list, open sheet, error), and in every theme.

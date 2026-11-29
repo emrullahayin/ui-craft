@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "setup": "npm ci --prefix skills/ui-craft",
-    "test": "node tests/run-fixtures.mjs",
+    "test": "node tests/run-fixtures.mjs && node tests/run-rn-fixtures.mjs",
     "package": "rm -rf dist && mkdir -p dist && cd skills && zip -rqX ../dist/ui-craft.zip ui-craft -x 'ui-craft/node_modules/*' '*.DS_Store'"
   }
 }

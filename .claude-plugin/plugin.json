@@ -1,12 +1,12 @@
 {
   "name": "ui-craft",
-  "version": "1.0.0",
-  "description": "Stops React/Next.js interfaces from looking AI-generated: a state matrix, concrete design rules, measurable accessibility gates with a headless-Chrome measurement script, and evidence-backed audit reports.",
+  "version": "1.1.0",
+  "description": "Stops React, Next.js and React Native interfaces from looking AI-generated: a state matrix, concrete design rules, measurable accessibility gates (a headless-Chrome script for the web, an adb script for Android), and evidence-backed audit reports.",
   "author": {
     "name": "Emrullah Ayın"
   },
   "homepage": "https://github.com/emrullahayin/ui-craft",
   "repository": "https://github.com/emrullahayin/ui-craft",
   "license": "MIT",
-  "keywords": ["ui", "ux", "design", "accessibility", "wcag", "react", "nextjs", "mui", "tailwind", "shadcn"]
+  "keywords": ["ui", "ux", "design", "accessibility", "wcag", "react", "nextjs", "mui", "tailwind", "shadcn", "react-native", "expo", "android"]
 }
